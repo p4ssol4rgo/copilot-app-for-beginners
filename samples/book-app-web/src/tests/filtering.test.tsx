@@ -10,12 +10,27 @@ const defaultFilters: BookFiltersState = {
 
 describe("filterBooks", () => {
   it("matches title and author searches without depending on letter case", () => {
-    const results = filterBooks(books, {
+    const lowercaseTitleResults = filterBooks(books, {
       ...defaultFilters,
       searchTerm: "hobbit"
     });
+    const uppercaseTitleResults = filterBooks(books, {
+      ...defaultFilters,
+      searchTerm: "HOBBIT"
+    });
+    const lowercaseAuthorResults = filterBooks(books, {
+      ...defaultFilters,
+      searchTerm: "tolkien"
+    });
+    const uppercaseAuthorResults = filterBooks(books, {
+      ...defaultFilters,
+      searchTerm: "TOLKIEN"
+    });
 
-    expect(results.map((book) => book.title)).toEqual(["The Hobbit"]);
+    expect(uppercaseTitleResults).toEqual(lowercaseTitleResults);
+    expect(lowercaseTitleResults.map((book) => book.title)).toEqual(["The Hobbit"]);
+    expect(uppercaseAuthorResults).toEqual(lowercaseAuthorResults);
+    expect(lowercaseAuthorResults.map((book) => book.title)).toEqual(["The Hobbit"]);
   });
 
   it("filters by genre and reading status together", () => {
